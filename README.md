@@ -1,47 +1,79 @@
 # Mon poste de Data Analyst
 
-Dépôt de vérification de mon environnement de travail.
-
+Dépôt de validation de mon environnement de travail, réalisé par **Romain MEESE**.
 
 ## Outils installés
 
-- Terminal : CMD et Git Bash
-- Git : version 2.52
+| Outil | Version | Statut |
+|---|---|---|
+| Git / Git Bash | 2.56.0.windows.4 | OK |
+| VS Code | 1.149.0 | OK |
+| Python | 3.15.2 | OK |
+| pandas | 3.1.2 | OK |
+| Notebook (Jupyter VS Code ou Colab) | 8.10.0 | OK |
+| MySQL Server | 8.4.13 | OK |
+| MySQL Workbench | 26.10.0.1 | OK |
+| Power BI Desktop | 2.159.1231.0 64-bit (octobre 2026) | OK |
 
+## Structure du dépôt
 
-■
-## Terminal (Guide 0)
-□ J'ouvre CMD et Git Bash.
-□ Le dossier %USERPROFILE%\projets\mon-poste-data existe avec ses 6 sous-dossiers.
-□ type donnees\ventes_cafe.csv (CMD) et cat donnees/ventes_cafe.csv (Git Bash) affichent les données.
-## Git et GitHub (Guide 1)
-□ git --version répond.
-□ git config --global --list affiche mon nom et mon e-mail GitHub.
-□ Mon dépôt public mon-poste-data existe sur GitHub.
-□ git log --oneline montre au moins 3 commits avec des messages clairs.
-## VS Code et Python (Guide 2)
-□ code --version, python --version et pip --version répondent.
-□ python scripts/hello.py affiche le message de bienvenue.
-□ Le venv .venv s'active (je vois (.venv) dans l'invite).
-□ requirements.txt contient pandas, matplotlib et ipykernel.
-□ .gitignore existe et .venv n'apparaît pas sur GitHub.
-□ python scripts/ventes.py affiche un CA total de 849 euros.
-## Notebook (Guide 3)
-□ notebooks/ventes.ipynb s'exécute de haut en bas sans erreur.
-□ Le graphique en barres est enregistré.
-## MySQL (Guide 4)
-□ Le service MySQL84 tourne et je me connecte avec Workbench.
-□ SELECT VERSION(); répond 8.4.x.
-□ cafe.ventes_cafe contient 50 lignes.
-□ Ma requête GROUP BY donne les mêmes chiffres qu'en Python.
-## Power BI (Guide 5)
-□ Power BI Desktop s'ouvre.
-□ Le graphique en barres affiche le CA par produit, identique à Python et SQL.
-□ powerbi/ventes_cafe.pbix est enregistré.
-## Livrable
-□ Les 8 captures sont dans captures/.
-□ Le README est complété (modèle en section 5).
-□ git status affiche nothing to commit, working tree clean.
-□ Le dernier git push est fait et je vois tout sur GitHub.
-□ Le lien du dépôt est déposé sur la plateforme.
-□ Ma ligne est à jour dans le fichier commun, et j'ai ajouté au moins un problème ou une astuce.
+- `donnees/` : fichier de ventes de Café Data (janvier 2026)
+- `scripts/` : `hello.py` et `ventes.py`
+- `notebooks/` : analyse exploratoire avec graphique
+- `sql/` : requêtes MySQL
+- `powerbi/` : rapport Power BI
+- `captures/` : preuves de fonctionnement de chaque outil
+
+## Lancer le projet
+
+```bash
+python -m venv .venv
+source .venv/Scripts/activate
+pip install -r requirements.txt
+python scripts/ventes.py
+```
+
+## Résultat : chiffre d'affaires par produit
+
+| Produit | CA (euros) |
+|---|---|
+| Latte | 280 |
+| Cappuccino | 164 |
+| Expresso | 140 |
+| Cookie | 114 |
+| Chocolat | 87 |
+| Croissant | 64 |
+| **Total** | **849** |
+
+Le même résultat est obtenu en Python, dans le notebook, en SQL et dans Power BI.
+
+## Captures
+
+### Terminal CMD
+![CMD](captures/01_cmd.png)
+
+### Git Bash
+![Git Bash](captures/02_gitbash.png)
+
+### Dépôt GitHub
+![GitHub](captures/03_github.png)
+
+### Python : hello.py
+![hello.py](captures/04_python_hello.png)
+
+### Python : ventes.py
+![ventes.py](captures/05_python_ventes.png)
+
+### Notebook
+![Notebook](captures/06_notebook.png)
+
+### MySQL Workbench
+![MySQL](captures/07_mysql.png)
+
+### Power BI
+![Power BI](captures/08_powerbi.png)
+
+## Ce que j'ai appris / mes difficultés
+
+- Je continue à m'améliorer pour l'installation de logiciels / préparation de mon environnement de travail
+- Quand on est énormément guidé comme ici, j'arrive à très bien à m'en sortir. Si il fallait trouver des guides ou adapter le système, ça aurait déjà été un plus complexe.
